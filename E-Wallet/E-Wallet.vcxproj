@@ -139,12 +139,16 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BusinessWallet.cpp" />
     <ClCompile Include="E-Wallet.cpp" />
+    <ClCompile Include="PremiumBusinessWallet.cpp" />
     <ClCompile Include="PremiumWallet.cpp" />
     <ClCompile Include="StandardWallet.cpp" />
     <ClCompile Include="Wallet.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BusinessWallet.h" />
+    <ClInclude Include="PremiumBusinessWallet.h" />
     <ClInclude Include="PremiumWallet.h" />
     <ClInclude Include="StandardWallet.h" />
     <ClInclude Include="Wallet.h" />

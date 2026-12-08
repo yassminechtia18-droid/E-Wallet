@@ -1,15 +1,15 @@
 #pragma once
 #include "Wallet.h"
 class StandardWallet :
-    public Wallet
+     virtual public Wallet
 {  
 public:
-    StandardWallet(int, string, double, string);
-    void affichertype()const;
+    StandardWallet( string, double, string);
+    void affichertype()const override;
     void consulter() const  override;
-    double calculerfrais(double) override;
-    double payer(double);
-    double payer(double, string);
+    double calculerfrais(double) const override;
+    virtual double payer(double);
+    virtual double payer(double, string);
     bool transferer(double, Wallet&);
     ~StandardWallet();
 

@@ -5,19 +5,22 @@ using namespace std;
 class Wallet
 
 { 
-private:
-	int const id;
-	string titulaire;
-	double solde;
+protected:
 	string const devise;
+	double solde;
+	string titulaire;
+	int const id;
+private:
 	int static nbWallets;
 public:
-	Wallet(int, string, double, string);
+	Wallet( string, double, string);
+	Wallet();
 	virtual void consulter() const;
 	double deposer(double montant);
 	double retirer(double);
-	bool camparerdevise(string devise);
-	virtual double calculerfrais(double) = 0;
+	bool comparerdevise(string devise)const;
+	virtual double calculerfrais(double)const = 0;
+	virtual void affichertype()const = 0;
 	virtual ~Wallet();
 
 

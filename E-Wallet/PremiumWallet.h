@@ -1,20 +1,20 @@
 #pragma once
 #include "StandardWallet.h"
+using namespace std;
 #include<iostream>
 class PremiumWallet :
     public StandardWallet
 {
-private:
+protected:
     double cashbackCumule;
 public:
-    PremiumWallet(int, string, double, string,double);
-    void affichertype()const;
+    PremiumWallet( string, double, string,double);
+    void affichertype()const override;
     void consulter() const  override;
-    double calculerfrais(double) override;
+    double calculerfrais(double)const override;
     double payer(double);
-    double payer(double, string);
-    bool transferer(double, Wallet&);
-    double utilisercashback() const;
+    double payer(double, string)override;
+    void utilisercashback() ;
     ~PremiumWallet();
 
 };

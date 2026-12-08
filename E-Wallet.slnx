@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="E-Wallet/E-Wallet.vcxproj" />
+  <Project Path="E-Wallet/E-Wallet.vcxproj" Id="5dc39040-3b40-4ec8-b3ee-4e7a8657e1c3" />
 </Solution>

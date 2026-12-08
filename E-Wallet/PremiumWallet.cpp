@@ -1,49 +1,56 @@
 #include "PremiumWallet.h"
+#include <iostream>
+using namespace std;
 
-PremiumWallet::PremiumWallet(int id, string titulaire, double solde, string divise, double cash) :StandardWallet(id, titulaire, solde, divise)
-{
-	this->cashbackCumule = cash;
+PremiumWallet::PremiumWallet(string titulaire, double solde, string devise, double cash)
+    : StandardWallet(titulaire, solde, devise) {
+    if (cash < 0) {
+        this->cashbackCumule = 0;
+    }
+    else {
+        this->cashbackCumule = cash;
+    }
 }
 
-PremiumWallet::~PremiumWallet()
-{
+PremiumWallet::~PremiumWallet() {}
+
+void PremiumWallet::consulter() const {
+    StandardWallet::consulter();
+    cout << "Cashback Cumule: " << this->cashbackCumule << endl;
 }
 
-double PremiumWallet::calculerfrais(double montant)
-{
-	return montant * 0.05;
+double PremiumWallet::calculerfrais(double montant) const {
+    return montant * 0.005;
 }
 
-void PremiumWallet::consulter() const
-{
-	StandardWallet::consulter();
-	cout << "Cashback Cumule: " << this->cashbackCumule << endl;
+void PremiumWallet::affichertype() const {
+    cout << "Wallet premium" << endl;
 }
 
-void PremiumWallet::affichertype() const
-{
-	cout << "Wallet Premium" << endl;
+
+double PremiumWallet::payer(double montant) {
+    if (montant <= 0 || montant + calculerfrais(montant) > solde) {
+        cout << "paiement refuse" << endl;
+        return solde;
+    }
+    StandardWallet::payer(montant);
+    cashbackCumule += montant * 0.01;
+    return solde;
 }
 
-double PremiumWallet::payer(double montant)
-{
-	return StandardWallet::payer(montant);
+double PremiumWallet::payer(double montant, string beneficiaire) {
+    if (montant <= 0 || montant + calculerfrais(montant) > solde) {
+        cout << "Paiement refuse" << endl;
+        return solde;
+    }
+    cout << "Beneficiaire : " << beneficiaire << endl;
+    return payer(montant);
 }
 
-double PremiumWallet::utilisercashback() const
-{
-	return this->cashbackCumule * 0.01;
-}
-
-double PremiumWallet::payer(double, string)
-{
-}
-
-bool PremiumWallet::transferer(double, Wallet&)
-{
-	return false;
-}
-
-PremiumWallet::~PremiumWallet()
-{
+void PremiumWallet::utilisercashback() {
+    if (cashbackCumule > 0) {
+        solde += cashbackCumule;
+        cout << "Cashback utilise: " << cashbackCumule << endl;
+        cashbackCumule = 0;
+    }
 }
